@@ -1,11 +1,5 @@
 ---
 title: 'BioHackEU26: Open Pathway Maps: Scalable and FAIR Visualisation of Metabolic Networks'
-tags: [Metabolic Pathways, Biochemical Reactions, Visualization, Graph Layouts]
-
----
-
----
-title: 'BioHackEU26: Open Pathway Maps: Scalable and FAIR Visualisation of Metabolic Networks'
 title_short: 'BioHackEU26 #22: Metabolic Pathway Visualisation'
 tags:
   - Metabolic Pathways
