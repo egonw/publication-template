@@ -95,19 +95,19 @@ authors_short: Bleker, C. \emph{et al.}
 # Abstract
 
 # Introduction
-The behavior of biological systems emerges from complex interactions between biomolecules. Metabolites in particular are closest to the phenotype as changes in gene expression or protein levels are eventually reflected in the metabolome, making them an invaluable resource in omics analyses [@citesForInformation:Patti2012]. Pathway maps place such data in their biological context, by showing measured changes directly on the reactions and metabolites they affect. For metabolic pathways, two-dimensional representations have been the universal view used across disciplines [@citesForInformation:King2015]. Drawing such maps by hand is time-consuming and does not scale to genome-scale models, while fully automatic layouts often result in maps that are cluttered and difficult to read [@citesAsEvidence:Bourqui2007].
+The behavior of biological systems emerges from complex interactions between biomolecules. Metabolites in particular [TODO Metabolites in particular: Mihail: True, but I feel this prepares the reader to expect metabolite-centric maps, which is in my view incompatible with duplicating metabolite nodes.] are closest to the phenotype as changes in gene expression or protein levels are eventually reflected in the metabolome, making them an invaluable resource in omics analyses [@citesForInformation:Patti2012]. Pathway maps place such data in their biological context, by showing measured changes directly on the reactions and metabolites they affect. For metabolic pathways, two-dimensional representations have been the universal view used across disciplines [TODO universal view used across disciplines: Mihail: I agree but would also not lean too much onto this argument. I see the absence of pervasive 3D technology as the limiting factor.] [@citesForInformation:King2015]. Drawing such maps by hand is time-consuming and does not scale to genome-scale models, while fully automatic layouts often result in maps that are cluttered and difficult to read [@citesAsEvidence:Bourqui2007].
 
-There is a plethora of available resources on metabolic pathways. BRENDA is the most comprehensive database combining  enzyme and ligand information with curated metabolic pathways maps [@citesForInformation:BRENDA2026], whereas Escher maps are hand-drawn and based on genome-scale metabolic models [@citesForInformation:King2015]. Furthermore, Reactome employs a consistent data model and expert curators draw the pathway schemas in the Systems Biology Graphical Notation (SBGN) [@citesForInformation:Milacic2024; @citesAsAuthority:LeNovere2009]. Together, these resources provide both pathway content and curated reference layouts against which automatically generated maps can be compared. However, there is no agreed measurable definition of what makes a metabolic map readable, so automatic layout methods cannot be compared systematically.
+There is a plethora of available resources on metabolic pathways [TODO resources on metabolic pathways: Mihail: I feel KEGG ought to be mentioned here, and it would avoid needing an introduction in the paragraph below.]. BRENDA is the most comprehensive database combining  enzyme and ligand information with curated metabolic pathways maps [@citesForInformation:BRENDA2026], whereas Escher maps are hand-drawn and based on genome-scale metabolic models [@citesForInformation:King2015]. Furthermore, Reactome employs a consistent data model and expert curators draw the pathway schemas in the Systems Biology Graphical Notation (SBGN) [@citesForInformation:Milacic2024; @citesAsAuthority:LeNovere2009]. Together, these resources provide both pathway content and curated reference layouts against which automatically generated maps can be compared. However, there is no agreed measurable definition of what makes a metabolic map readable, so automatic layout methods cannot be compared systematically.
 
 Openness matters as much as readability. Some pathway resources restrict reuse through their licences (e.g. KEGG), and layouts are stored in competing, often tool-specific formats [@citesAsEvidence:Hoksza2020; @citesAsEvidence:Heydarabadipour2025]. FAIR maps [@citesAsAuthority:Wilkinson2016] in open standard formats such as SBML Layout and SBGN-ML can instead be reused, compared and linked to omics data.
 
-The aim of this project was to define a set of rules that make a metabolic map readable, to convert them into a series of measureable metrics and to use them for benchmarking automatic layouts against hand-drawn maps. Additionally, these rules could serve as a foundation for generating comparable views of metabolic pathways across different databases. We also developed open tools, that generate, annotate, merge and score such layouts.
+The aim of this project was to define a set of rules that make a metabolic map human-readable, to convert them into a series of measureable metrics and to use them for benchmarking automatic layouts against hand-drawn maps. Additionally, these rules could serve as a foundation for generating comparable views of metabolic pathways across different databases. We also developed open tools, that generate, annotate, merge and score such layouts.
 
 Beyond readability, the tools address further practical gaps: most models cannot be visualised without manual drawing, curated pathway maps are rarely integrated into larger networks, and reactions often lack the EC numbers needed to link maps and models to enzyme resources such as BRENDA.
 
 # Methods
 
-## Pathway data
+## Pathway data [TODO Mihail: @Eduard wouldn't Metabolic Atlas be able to provide maps for this benchmark?]
 
 The benchmark uses 48 models in six sets (Table \ref{tab:pathways}). The full list of inputs, with their sources and licences, is given in the benchmark configuration file (see Code and data availability). Small curated pathways were the main input for testing layouts: eight metabolic pathways BRENDA [@usesDataFrom:BRENDA2026], 11 Escher maps of inborn metabolic disorders [@usesDataFrom:@Brunk2018]  drawn on Recon3D for the Virtual Metabolic Human (VMH) [@Noronha2019], 22 maps from the Metabolism Regulation gallery [@usesDataFrom@Balaur2026], and the Reactome pathway R-HSA-77289, mitochondrial fatty acid beta-oxidation [@usesDataFrom:Milacic2024]. They were complemented by two larger pathways from the Stress Knowledge Map (jasmonate and salicylic acid pathways) [@usesDataFrom:Bleker2024] and four genome-scale and core models. E. coli core [@usesDataFrom:Orth2010], iCH360 [@usesDataFrom:Corrao2025], iML1515 [@usesDataFrom:Monk2017], obtained from BiGG Models [@usesDataFrom:King2016] or the model's own repository, and a Mycoplasma genitalium model from The SEED [@usesDataFrom:Seaver2021]. For four of the sets, a hand-drawn layout serves as the reference: the gallery's SBGN-ML map, the Escher map itself, the pathway as drawn in BRENDA's curated pathway maps, and Reactome's diagram, stored as the model's own SBML Layout.
 
@@ -171,7 +171,7 @@ The project produced a catalogue of layout rules and eight open tools: four gene
 
 ## Layout rules
 
-The group agreed on eleven hard rules, four soft rules and four proposed conventions for arranging subsystems (Table \ref{tab:rules}). Rules that can be measured on a single map are scored by the Pathway Layout Scorer. Tool-level rules, such as reproducibility, reuse of fixed positions, versioning and interoperable output, are addressed by the layout generators; small-pathway-layout, for example, produces reproducible, incremental layouts. Maps should use the standard SBGN shapes for entity types [@citesAsAuthority:LeNovere2009]. Whether maps should also be interactive was left open, as were the conventions for arranging subsystems.
+The group agreed on eleven hard rules, four soft rules and four proposed conventions [TODO eleven hard rules, four soft rules and four proposed conventions: Mihail: It would be nice to expand on these. In what way to hard rules differ from soft rules?] for arranging subsystems (Table \ref{tab:rules}). Rules that can be measured on a single map are scored by the Pathway Layout Scorer. Tool-level rules, such as reproducibility, reuse of fixed positions, versioning and interoperable output, are addressed by the layout generators; small-pathway-layout, for example, produces reproducible, incremental layouts. Maps should use the standard SBGN shapes for entity types [@citesAsAuthority:LeNovere2009]. Whether maps should also be interactive was left open, as were the conventions for arranging subsystems.
 
 Table : Layout rules and the criteria used to check them \label{tab:rules}
 
@@ -200,7 +200,7 @@ Table : Layout rules and the criteria used to check them \label{tab:rules}
 
 ## Overview of the tools
 
-Table: Developed tools
+Table: Developed tools [TODO Sebastien: add links to their git]
 
 | Tool | Role | Input | Main output |
 | --- | --- | --- | --- |
@@ -284,7 +284,7 @@ If we allow more computation time and generate the whole map while satisfying al
 ### Open Meta Maps
 Open Meta Maps is a Python tool that converts a genome-scale metabolic model into a complete, editable map. Rather than building the layout from scratch, it reuses hand-drawn geometry from an Atlas of 5,310 curated pathway structures extracted from 1,405 openly licensed community maps.
 
-Reactions are matched to Atlas structures using canonical identifiers (BiGG, MetaNetX, Rhea) and names. Matched structures are translated but never deformed; unmatched reactions are placed between their substrates and products, cofactors are drawn as local copies, and exchange reactions are positioned at the periphery.
+Reactions are matched to Atlas structures using canonical identifiers (BiGG, MetaNetX, Rhea) [TODO add references] and names. Matched structures are translated but never deformed; unmatched reactions are placed between their substrates and products, cofactors are drawn as local copies, and exchange reactions are positioned at the periphery.
 
 Every reaction and metabolite is retained, with stoichiometry preserved. Layouts are deterministic, and after a model edit the previous layout can be reused, so curated regions remain fixed while only new reactions need to be added.
 
@@ -297,10 +297,7 @@ The main challenge is placing unmatched reactions while avoiding long edges and 
 ## Layout and evaluation of large maps
 
 ### layout-benchmark: comparing layout algorithms
-We built an open, reproducible benchmark of automatic layouts for metabolic pathway maps ([layout-benchmark](https://github.com/elixir2026-project22/layout-benchmark), report: <https://elixir2026-project22.github.io/layout-benchmark/>). It lays out 48 models from six open sources (the metabolismregulation gallery, BRENDA pathways, Reactome, inborn metabolic disorder maps, the Stress Knowledge Map and
-genome-scale models) with 39 layouts: general graph-drawing libraries (Graphviz, igraph, networkx, cytoscape.js,
-Sigma.js/graphology, Reagraph), the SBML-aware SBMLNetwork, and pathway-specific tools, including the project's own
-(sbml2map, ecmapper, small-pathway-layout and automatic_layout_following_our_rules). Every drawing is scored on the project's layout rules (as defined by the project's pathway layout scorer, whose combined score we report), on general graph-drawing metrics (gdMetriX), on its similarity to a hand-drawn reference where one exists, and on whether the same seed gives the same drawing (reproducibility). As expected, tools built around the project's rules scored highest (median combined scores of 88 and 83, against 44–72 for general graph layouts), and the reproducibility check led to fixes in several layouts.
+We built an open, reproducible benchmark of automatic layouts for metabolic pathway maps ([layout-benchmark](https://github.com/elixir2026-project22/layout-benchmark), report: <https://elixir2026-project22.github.io/layout-benchmark/>). It lays out 48 models from six open sources (the metabolismregulation gallery, BRENDA pathways, Reactome, inborn metabolic disorder maps, the Stress Knowledge Map and genome-scale models) with 39 layouts: general graph-drawing libraries (Graphviz, igraph, networkx, cytoscape.js, Sigma.js/graphology, Reagraph), the SBML-aware SBMLNetwork, and pathway-specific tools, including the project's own (sbml2map, ecmapper, small-pathway-layout and automatic_layout_following_our_rules). Every drawing is scored on the project's layout rules (as defined by the project's pathway layout scorer, whose combined score we report), on general graph-drawing metrics (gdMetriX), on its similarity to a hand-drawn reference where one exists, and on whether the same seed gives the same drawing (reproducibility). As expected, tools built around the project's rules scored highest (median combined scores of 88 and 83, against 44–72 for general graph layouts), and the reproducibility check led to fixes in several layouts.
 
 ## Rules in practice
 
@@ -311,14 +308,7 @@ The layout generators read SBML models; Open Meta Maps also reads COBRA and BiGG
 
 # Discussion
 
-The benchmark turns the project's layout rules into a shared, executable yardstick: new tools and new rule definitions
-can be compared on the same models, and the results feed back into the tools (issues and fixes upstream). Tools differ
-in what they draw: the pathway-specific ones leave out modifiers, protons or exchange reactions by design. The benchmark therefore scores each drawing as shown and reports how much of the model it
-covers. It also shows where automatic layout still falls short. Most layouts don't take compartments into account,
-or only group nodes by compartment without drawing them, so the compartment checks apply to few drawings. No tool
-tested draws genome-scale models as one readable map within 15 minutes, and only some models have a reference map to
-compare against. Next steps are layouts written back as SBML Layout
-and Render so the maps can be reused in standard tools.
+The benchmark turns the project's layout rules into a shared, executable yardstick: new tools and new rule definitions can be compared on the same models, and the results feed back into the tools (issues and fixes upstream). Tools differ in what they draw: the pathway-specific ones leave out modifiers, protons or exchange reactions by design. The benchmark therefore scores each drawing as shown and reports how much of the model it covers. It also shows where automatic layout still falls short. Most layouts don't take compartments into account, or only group nodes by compartment without drawing them, so the compartment checks apply to few drawings. No tool tested draws genome-scale models as one readable map within 15 minutes, and only some models have a reference map to compare against. Next steps are layouts written back as SBML Layout and Render so the maps can be reused in standard tools.
 
 ## Acknowledgements
 
