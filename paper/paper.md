@@ -268,8 +268,6 @@ flowchart TB
     models --> largemaps
 ```
 
-![**How the tools fit together.** The layout generators draw new maps from a model, MergingEscher joins existing hand-drawn maps, and ecmapper adds enzyme annotations and draft maps from the BRENDA pathway map. Because most tools write SBML Layout and Escher JSON, the scorer and the benchmark can compare their maps on equal terms. For large maps, layout-benchmark-big-maps first groups species and reactions and then lays out each group.](https://hackmd.io/_uploads/S18p8t6J7g.png){#fig:tools}
-
 ## Layout generators
 
 ### sbml2map
