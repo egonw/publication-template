@@ -290,6 +290,10 @@ Every reaction and metabolite is retained, with stoichiometry preserved. Layouts
 
 The main challenge is placing unmatched reactions while avoiding long edges and crossings. Models with up to 3,000 reactions are drawn as a single map; larger models are shown as views of about 50 reactions. Improving this placement remains an important direction for future work.
 
+### small-pathway-layout
+small-pathway-layout draws readable, textbook-style maps of single pathways, with up to 150 reactions. It is designed for pathway models from different sources but takes the specifics of the BRENDA pathway maps into account: it uses notes on main metabolites where the source provides them, draws reversible reactions in pathway order even where the file lists them backwards, and completes reactions in which a named main metabolite is missing. It lays out a main line with branches and draws curated cycles as rings (Table 2). The main line can be given by the user, a known pathway such as glycolysis, or otherwise the longest chain. Cofactors are drawn as small clones next to each reaction, and biomass reactions as short drains next to their precursors, which reduced the crossings in the E. coli core model from 73 to 8.
+The layout follows readability rules: straight metabolite–reaction–metabolite lines, few crossings, aligned nodes, compact spacing and non-overlapping nodes. Maps can be drawn in a simple style or in SBGN notation. Layouts are reproducible and can be reused: a map adjusted by hand in an SBML Layout editor can be passed back in, and everything already placed stays where it is while new reactions are added. The output, written as SBML Layout, SVG and Escher, keeps the original SBML identifiers, so results can be reused and benchmarked.
+
 ## Annotation and map integration
 
 ## Layout evaluation
