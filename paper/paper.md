@@ -283,7 +283,7 @@ If we allow more computation time and generate the whole map while satisfying al
 ### Open Meta Maps
 Open Meta Maps is a Python tool that converts a genome-scale metabolic model into a complete, editable map. Rather than building the layout from scratch, it reuses hand-drawn geometry from an Atlas of 5,310 curated pathway structures extracted from 1,405 openly licensed community maps.
 
-Reactions are matched to Atlas structures using canonical identifiers (BiGG, MetaNetX, Rhea) [TODO add references] and names. Matched structures are translated but never deformed; unmatched reactions are placed between their substrates and products, cofactors are drawn as local copies, and exchange reactions are positioned at the periphery.
+Reactions are matched to Atlas structures using canonical identifiers (BiGG [@citesAsAuthority:King2016], MetaNetX [@citesAsAuthority:Moretti2026], Rhea [@citesAsAuthority:Bansal2022]) and names. Matched structures are translated but never deformed; unmatched reactions are placed between their substrates and products, cofactors are drawn as local copies, and exchange reactions are positioned at the periphery.
 
 Every reaction and metabolite is retained, with stoichiometry preserved. Layouts are deterministic, and after a model edit the previous layout can be reused, so curated regions remain fixed while only new reactions need to be added.
 
