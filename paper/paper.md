@@ -109,7 +109,7 @@ Beyond readability, the tools address further practical gaps: most models cannot
 
 ## Pathway data [TODO Mihail: @Eduard wouldn't Metabolic Atlas be able to provide maps for this benchmark?]
 
-The benchmark uses 48 models in six sets (Table \ref{tab:pathways}). The full list of inputs, with their sources and licences, is given in the benchmark configuration file (see Code and data availability). Small curated pathways were the main input for testing layouts: eight metabolic pathways BRENDA [@usesDataFrom:BRENDA2026], 11 Escher maps of inborn metabolic disorders [@usesDataFrom:Brunk2018]  drawn on Recon3D for the Virtual Metabolic Human (VMH) [@usesDataFrom:Noronha2019], 22 maps from the Metabolism Regulation gallery [@usesDataFrom:Balaur2026], and the Reactome pathway R-HSA-77289, mitochondrial fatty acid beta-oxidation [@usesDataFrom:Milacic2024]. They were complemented by two larger pathways from the Stress Knowledge Map (jasmonate and salicylic acid pathways) [@usesDataFrom:Bleker2024] and four genome-scale and core models. *E. coli* core [@usesDataFrom:Orth2010], iCH360 [@usesDataFrom:Corrao2025], iML1515 [@usesDataFrom:Monk2017], obtained from BiGG Models [@usesDataFrom:King2016] or the model's own repository, and a *Mycoplasma genitalium* model from The SEED [@usesDataFrom:Seaver2021]. For four of the sets, a hand-drawn layout serves as the reference: the gallery's SBGN-ML map, the Escher map itself, the pathway as drawn in BRENDA's curated pathway maps, and Reactome's diagram, stored as the model's own SBML Layout.
+The benchmark uses 48 models in six sets (Table \ref{tab:pathways}). The full list of inputs, with their sources and licences, is given in the benchmark configuration file (see [Code and data availability](#sec:code-and-data-availability)). Small curated pathways were the main input for testing layouts: eight metabolic pathways BRENDA [@usesDataFrom:BRENDA2026], 11 Escher maps of inborn metabolic disorders [@usesDataFrom:Brunk2018]  drawn on Recon3D for the Virtual Metabolic Human (VMH) [@usesDataFrom:Noronha2019], 22 maps from the Metabolism Regulation gallery [@usesDataFrom:Balaur2026], and the Reactome pathway R-HSA-77289, mitochondrial fatty acid beta-oxidation [@usesDataFrom:Milacic2024]. They were complemented by two larger pathways from the Stress Knowledge Map (jasmonate and salicylic acid pathways) [@usesDataFrom:Bleker2024] and four genome-scale and core models. *E. coli* core [@usesDataFrom:Orth2010], iCH360 [@usesDataFrom:Corrao2025], iML1515 [@usesDataFrom:Monk2017], obtained from BiGG Models [@usesDataFrom:King2016] or the model's own repository, and a *Mycoplasma genitalium* model from The SEED [@usesDataFrom:Seaver2021]. For four of the sets, a hand-drawn layout serves as the reference: the gallery's SBGN-ML map, the Escher map itself, the pathway as drawn in BRENDA's curated pathway maps, and Reactome's diagram, stored as the model's own SBML Layout.
 
 Table: Pathways used to test layouts \label{tab:pathways}
 
@@ -129,19 +129,19 @@ Table: Pathways used to test layouts \label{tab:pathways}
 We chose SBML as the common format for pathway models and their layouts. All pathways in the shared data repository are stored as SBML, so every layout tool starts from the same input. Layouts are written with the SBML Layout and Render packages, which keep positions and graphical styling in the same file as the model and link each visual element explicitly to its model component; among the available standards, this combination keeps layouts exchangeable between tools, reproducible and extensible [@citesAsAuthority:Gauges2006].
 
 ## Rule development
-The group developed a catalogue of layout rules through discussions among systems biologists in the project group, a review of published example maps, and input from BioHackathon participants gathered at the poster session. The rules were then refined by implementing them in the layout tools and reviewing the resulting maps. Rules that can be measured on a single map were then translated into metrics with pass and fail thresholds (see From rules to metrics). The resulting rules are presented in Results.
+The group developed a catalogue of layout rules through discussions among systems biologists in the project group, a review of published example maps, and input from BioHackathon participants gathered at the poster session. The rules were then refined by implementing them in the layout tools and reviewing the resulting maps. Rules that can be measured on a single map were then translated into metrics with pass and fail thresholds (see [From rules to metrics](#sec:from-rules-to-metrics)). The resulting rules are presented in Results.
 
-## From rules to metrics
+## From rules to metrics {#sec:from-rules-to-metrics}
 Each rule that can be measured on a single map was translated into a metric (Table \ref{tab:rules}). A metric scores 100 at its pass threshold and 0 at its fail threshold, and hard rules count twice in the combined score. The thresholds are first proposals for the group to tune. Tool-level rules, such as reproducibility, cannot be measured on a single map; layout-benchmark checks reproducibility separately. The measurements are also implemented in the browser-based Pathway Layout Scorer.
 
 
 ## Layout Benchmarking
 
-To compare layouts systematically, we developed layout-benchmark (see Results). Every model is laid out by every algorithm, drawn in the same way and shown next to a hand-drawn reference layout where one exists; reference layouts are available for four of the six model sets (Table \ref{tab:pathways}). The benchmark currently compares node coordinates only; edges are not routed.
+To compare layouts systematically, we developed layout-benchmark (see [Results](#sec:results)). Every model is laid out by every algorithm, drawn in the same way and shown next to a hand-drawn reference layout where one exists; reference layouts are available for four of the six model sets (Table \ref{tab:pathways}). The benchmark currently compares node coordinates only; edges are not routed.
 
-The benchmark compares 39 layouts from twelve families (Table \ref{tab:layouts}): the project's own generators (described in Results), existing pathway layout tools and general-purpose graph layouts.
+The benchmark compares 39 layouts from twelve families (Table \ref{tab:layouts}): the project's own generators (described in [Results](#sec:results)), existing pathway layout tools and general-purpose graph layouts.
 
-The layout algorithms are also used by layout-benchmark-big-maps, which draws large maps by grouping species and reactions first (see Results).
+The layout algorithms are also used by layout-benchmark-big-maps, which draws large maps by grouping species and reactions first (see [Results](#sec:results)).
 
 Table:  Layout families and algorithms compared in the benchmark \label{tab:layouts}
 
@@ -166,7 +166,7 @@ No existing tool met the hard rules on its own, especially cofactor clones, cycl
 
 
 
-# Results
+# Results {#sec:results}
 The project produced a catalogue of layout rules and eight open tools: four generate layouts, one adds enzyme annotations, two evaluate layouts and one and one both lays out and evaluates large maps. An additional tool, MergingEscher, integrates existing maps but is not yet publicly released.
 
 ## Layout rules
@@ -314,7 +314,7 @@ We built an open, reproducible benchmark of automatic layouts for metabolic path
 
 ### Layout benchmark on big maps
 
-## Rules in practice
+## Rules in practice {#sec:rules-in-practice}
 
 The following examples show how some of the rules were put into practice by the tools that address them most directly; each tool is described in full above.
 
@@ -335,7 +335,7 @@ The layout generators read SBML models; Open Meta Maps also reads COBRA and BiGG
 
 # Discussion
 
-The benchmark turns the project's layout rules into a shared, executable yardstick: new tools and new rule definitions can be compared on the same models, and the results feed back into the tools: problems the benchmark found, such as the non-reproducible drawings described under Rules in practice, were reported and fixed upstream.
+The benchmark turns the project's layout rules into a shared, executable yardstick: new tools and new rule definitions can be compared on the same models, and the results feed back into the tools: problems the benchmark found, such as the non-reproducible drawings described under [Rules in practice](#sec:rules-in-practice), were reported and fixed upstream.
 
 Tools differ in what they draw: the pathway-specific ones leave out modifiers, protons or exchange reactions by design. The benchmark therefore scores each drawing as shown and reports how much of the model it covers.
 
@@ -351,6 +351,9 @@ Overall, the project shows that readable metabolic maps can be drawn automatical
 All eight open tools run and produce output, but they are early versions. The combined score uses the scorer's default thresholds and weights, which are first proposals, and the conventions for arranging subsystems remain open. Some rules apply to tools rather than to single maps, such as reproducibility, versioning and the reuse of layouts, and these are not yet measured. The tools read and write different subsets of the available formats, and not all of them keep the original identifiers, so not every map can yet be compared across all tools. Finally, several steps rely on heuristics, for example to choose main metabolites, key pathways or connecting reactions; these work for the tested models but have not been validated beyond them.
 
 Next steps are to propose default thresholds and weights that keep scores comparable while remaining adjustable, and to write SBML Layout and Render output for every benchmarked layout. The tools should also support more pathway formats, such as GPML, the format of the community-curated WikiPathways database [@citesForInformation:Agrawal2024], so that the scorer and the benchmark can be applied to its diagrams as well.
+
+## Code and data availablity {#sec:code-and-data-availability}
+
 
 ## Acknowledgements
 
