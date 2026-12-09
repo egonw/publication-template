@@ -200,18 +200,18 @@ Table: Layout rules and the criteria used to check them \label{tab:rules}
 
 ## Overview of the tools
 
-Table: Developed tools [TODO Sebastien: add links to their git]
+Table: Developed tools
 
 | Tool | Role | Input | Main output |
 | --- | --- | --- | --- |
-| ecmapper/draft_map | Annotation/(Semi-)automatic layout/Exploration of AI-assisted layout | SBML model | EC numbers per reaction, with provenance, as a step towards BRENDA |
-| small-pathway-layout | Layout generation&#32; | SBML model | SBML Layout, SVG, Escher map; simple or SBGN style |
-| sbml2map | Layout generation | SBML model, optional flux sampling | Grid-based Escher map, SVG, SBML Layout |
-| Open Meta Maps | Layout generation (genome scale) | SBML or COBRA/BiGG JSON GEM | Complete editable map: SVG, PNG, Escher, SBGN-ML, SBML Layout, CellDesigner |
-| Pathway Layout Scorer | Evaluation | SBGN-ML, SBML Layout, CellDesigner, Escher | 0 to 100 score per rule and overall, in the browser |
-| layout-benchmark | Evaluation | SBML models, reference layouts | Side-by-side drawings and metric tables for 39 layouts on 48 models ([report](https://elixir2026-project22.github.io/layout-benchmark/)) |
-| automatic\_layout\_following\_our\_rules | Layout generation (rule-checked) | Any SBML model; or a saved layout | Rule-compliant graph layout: SVG/PNG, reusable layout JSON, SBML Layout, Escher |
-| layout-benchmark-big-maps | Layout and evaluation (large maps) | Large SBML models | Grouped layouts (288 drawings); scores for eight grouping strategies |
+| [ecmapper/draft\_map](https://github.com/elixir2026-project22/ecmapper/blob/main/DRAFT_MAP.md) | Annotation/(Semi-)automatic layout/Exploration of AI-assisted layout | SBML model | EC numbers per reaction, with provenance, as a step towards BRENDA |
+| [small-pathway-layout](https://github.com/elixir2026-project22/small-pathway-layout) | Layout generation | SBML model | SBML Layout, SVG, Escher map; simple or SBGN style |
+| [sbml2map](https://github.com/elixir2026-project22/sbml2map) | Layout generation | SBML model, optional flux sampling | Grid-based Escher map, SVG, SBML Layout |
+| [Open Meta Maps](https://github.com/elixir2026-project22/Open-Meta-Maps) | Layout generation (genome scale) | SBML or COBRA/BiGG JSON GEM | Complete editable map: SVG, PNG, Escher, SBGN-ML, SBML Layout, CellDesigner |
+| [Pathway Layout Scorer](https://github.com/elixir2026-project22/frontend-tool-pathway-scorer) | Evaluation | SBGN-ML, SBML Layout, CellDesigner, Escher | 0 to 100 score per rule and overall, in the browser |
+| [layout-benchmark](https://github.com/elixir2026-project22/layout-benchmark) | Evaluation | SBML models, reference layouts | Side-by-side drawings and metric tables for 39 layouts on 48 models ([report](https://elixir2026-project22.github.io/layout-benchmark/)) |
+| [automatic\_layout\_following\_our\_rules](https://github.com/elixir2026-project22/automatic_layout_following_our_rules) | Layout generation (rule-checked) | Any SBML model; or a saved layout | Rule-compliant graph layout: SVG/PNG, reusable layout JSON, SBML Layout, Escher |
+| [layout-benchmark-big-maps](https://github.com/elixir2026-project22/layout-benchmark-big-maps) | Layout and evaluation (large maps) | Large SBML models | Grouped layouts (288 drawings); scores for eight grouping strategies |
 | MergingEscher (not yet public) | Map integration | Escher JSON maps, optional COBRA JSON model (e.g. Recon3D) | One merged Escher map plus connectivity and layout reports |
 
 ## How the tools fit together
@@ -311,11 +311,11 @@ The layout generators read SBML models; Open Meta Maps also reads COBRA and BiGG
 
 # Discussion
 
-The benchmark turns the project's layout rules into a shared, executable yardstick: new tools and new rule definitions can be compared on the same models, and the results feed back into the tools: problems the benchmark found, such as the non-reproducible drawings described under Rules in practice, were reported and fixed upstream. 
+The benchmark turns the project's layout rules into a shared, executable yardstick: new tools and new rule definitions can be compared on the same models, and the results feed back into the tools: problems the benchmark found, such as the non-reproducible drawings described under Rules in practice, were reported and fixed upstream.
 
-Tools differ in what they draw: the pathway-specific ones leave out modifiers, protons or exchange reactions by design. The benchmark therefore scores each drawing as shown and reports how much of the model it covers. 
+Tools differ in what they draw: the pathway-specific ones leave out modifiers, protons or exchange reactions by design. The benchmark therefore scores each drawing as shown and reports how much of the model it covers.
 
-The benchmark also shows where automatic layout still falls short. Most layouts don't take compartments into account, or only group nodes by compartment without drawing them, so the compartment checks apply to few drawings. No tool tested draws genome-scale models as one readable map within 15 minutes, and only some models have a reference map to compare against. 
+The benchmark also shows where automatic layout still falls short. Most layouts don't take compartments into account, or only group nodes by compartment without drawing them, so the compartment checks apply to few drawings. No tool tested draws genome-scale models as one readable map within 15 minutes, and only some models have a reference map to compare against.
 
 The highest combined scores went to the tools built around the project's rules, which is expected, since they were designed for the same rules the scorer measures. The rule-based score alone therefore favours these tools; the general graph-drawing metrics and the similarity to hand-drawn references serve as independent checks.
 
