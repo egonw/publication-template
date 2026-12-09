@@ -143,7 +143,7 @@ The benchmark compares 39 layouts from twelve families (Table \ref{tab:layouts})
 
 The layout algorithms are also used by layout-benchmark-big-maps, which draws large maps by grouping species and reactions first (see [Results](#sec:results)).
 
-Table:  Layout families and algorithms compared in the benchmark \label{tab:layouts}
+Table: Layout families and algorithms compared in the benchmark \label{tab:layouts}
 
 | Family | Origin | Algorithms |
 | --- | --- | --- |
@@ -353,7 +353,7 @@ All eight open tools run and produce output, but they are early versions. The co
 Next steps are to propose default thresholds and weights that keep scores comparable while remaining adjustable, and to write SBML Layout and Render output for every benchmarked layout. The tools should also support more pathway formats, such as GPML, the format of the community-curated WikiPathways database [@citesForInformation:Agrawal2024], so that the scorer and the benchmark can be applied to its diagrams as well.
 
 ## Code and data availablity {#sec:code-and-data-availability}
-All public tools are available in the [Project 22 GitHub organization](https://github.com/elixir2026-project22) and linked in Table /ref{tab:tools}. The benchmark results, including every drawing and the summary of scores, are published in the [layout-benchmark report](https://elixir2026-project22.github.io/layout-benchmark/), and the groupings and layouts of layout-benchmark-big-maps in its own [gallery](https://elixir2026-project22.github.io/layout-benchmark-big-maps/). The models and reference maps come from the public sources listed in Table \ref{tab:pathways}, their full list, with sources and licences, is given in the benchmark's configuration file [benchmark.yaml](https://github.com/elixir2026-project22/layout-benchmark/blob/main/benchmark.yaml). MergingEscher and the shared pathway data repository are not yet publicly available. 
+All public tools are available in the [Project 22 GitHub organization](https://github.com/elixir2026-project22) and linked in Table \ref{tab:tools}. The benchmark results, including every drawing and the summary of scores, are published in the [layout-benchmark report](https://elixir2026-project22.github.io/layout-benchmark/), and the groupings and layouts of layout-benchmark-big-maps in its own [gallery](https://elixir2026-project22.github.io/layout-benchmark-big-maps/). The models and reference maps come from the public sources listed in Table \ref{tab:pathways}, their full list, with sources and licences, is given in the benchmark's configuration file [benchmark.yaml](https://github.com/elixir2026-project22/layout-benchmark/blob/main/benchmark.yaml). MergingEscher and the shared pathway data repository are not yet publicly available. 
 
 ## Acknowledgements
 
