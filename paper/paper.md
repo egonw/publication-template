@@ -210,7 +210,7 @@ Table: Developed tools
 | [Open Meta Maps](https://github.com/elixir2026-project22/Open-Meta-Maps) | Layout generation (genome scale) | SBML or COBRA/BiGG JSON GEM | Complete editable map: SVG, PNG, Escher, SBGN-ML, SBML Layout, CellDesigner |
 | [Pathway Layout Scorer](https://github.com/elixir2026-project22/frontend-tool-pathway-scorer) | Evaluation | SBGN-ML, SBML Layout, CellDesigner, Escher | 0 to 100 score per rule and overall, in the browser |
 | [layout-benchmark](https://github.com/elixir2026-project22/layout-benchmark) | Evaluation | SBML models, reference layouts | Side-by-side drawings and metric tables for 39 layouts on 48 models ([report](https://elixir2026-project22.github.io/layout-benchmark/)) |
-| [automatic\_layout\_following\_our\_rules](https://github.com/elixir2026-project22/automatic_layout_following_our_rules) | Layout generation (rule-checked) | Any SBML model; or a saved layout | Rule-compliant graph layout: SVG/PNG, reusable layout JSON, SBML Layout, Escher |
+| [automatic\_layout\_following\_our\_rules](https://github.com/elixir2026-project22/automatic_layout_following_our_rules) | Layout generation (rule-checked) | Any SBML model; or on a SVG graph layout | Rule-compliant graph layout: SVG/PNG, reusable layout JSON, SBML Layout, Escher |
 | [layout-benchmark-big-maps](https://github.com/elixir2026-project22/layout-benchmark-big-maps) | Layout and evaluation (large maps) | Large SBML models | Grouped layouts (288 drawings); scores for eight grouping strategies |
 | MergingEscher (not yet public) | Map integration | Escher JSON maps, optional COBRA JSON model (e.g. Recon3D) | One merged Escher map plus connectivity and layout reports |
 
@@ -271,6 +271,10 @@ flowchart TB
 
 ## Layout generators
 
+### small-pathway-layout
+small-pathway-layout draws readable, textbook-style maps of single pathways, with up to 150 reactions. It is designed for pathway models from different sources but takes the specifics of the BRENDA pathway maps into account: it uses notes on main metabolites where the source provides them, draws reversible reactions in pathway order even where the file lists them backwards, and completes reactions in which a named main metabolite is missing. It lays out a main line with branches and draws curated cycles as rings (Table \ref{tab:layouts}). The main line can be given by the user, a known pathway such as glycolysis, or otherwise the longest chain. Cofactors are drawn as small clones next to each reaction, and biomass reactions as short drains next to their precursors, which reduced the crossings in the E. coli core model from 73 to 8.
+The layout follows readability rules: straight metabolite–reaction–metabolite lines, few crossings, aligned nodes, compact spacing and non-overlapping nodes. Maps can be drawn in a simple style or in SBGN notation. Layouts are reproducible and can be reused: a map adjusted by hand in an SBML Layout editor can be passed back in, and everything already placed stays where it is while new reactions are added. The output, written as SBML Layout, SVG and Escher, keeps the original SBML identifiers, so results can be reused and benchmarked.
+
 ### sbml2map
 sbml2map is a Python-based tool that uses constraint-based approach to place metabolites and reactions on a grid. Cofactors and inorganic compounds can be duplicated and placed outside the grid. Edges are drawn horizontally or vertically, with right-angle bends. Exchange reactions are placed on the outermost grid.
 
@@ -289,18 +293,26 @@ Every reaction and metabolite is retained, with stoichiometry preserved. Layouts
 
 The main challenge is placing unmatched reactions while avoiding long edges and crossings. Models with up to 3,000 reactions are drawn as a single map; larger models are shown as views of about 50 reactions. Improving this placement remains an important direction for future work.
 
-### small-pathway-layout
-small-pathway-layout draws readable, textbook-style maps of single pathways, with up to 150 reactions. It is designed for pathway models from different sources but takes the specifics of the BRENDA pathway maps into account: it uses notes on main metabolites where the source provides them, draws reversible reactions in pathway order even where the file lists them backwards, and completes reactions in which a named main metabolite is missing. It lays out a main line with branches and draws curated cycles as rings (Table \ref{tab:layouts}). The main line can be given by the user, a known pathway such as glycolysis, or otherwise the longest chain. Cofactors are drawn as small clones next to each reaction, and biomass reactions as short drains next to their precursors, which reduced the crossings in the E. coli core model from 73 to 8.
-The layout follows readability rules: straight metabolite–reaction–metabolite lines, few crossings, aligned nodes, compact spacing and non-overlapping nodes. Maps can be drawn in a simple style or in SBGN notation. Layouts are reproducible and can be reused: a map adjusted by hand in an SBML Layout editor can be passed back in, and everything already placed stays where it is while new reactions are added. The output, written as SBML Layout, SVG and Escher, keeps the original SBML identifiers, so results can be reused and benchmarked.
+### Automatic layout following our rules
+
+
 
 ## Annotation and map integration
 
+### ecmapper/draft\_map
+
+### Merging Escher
+
 ## Layout evaluation
+
+### Pathway Layout Scorer
 
 ## Layout and evaluation of large maps
 
 ### layout-benchmark: comparing layout algorithms
 We built an open, reproducible benchmark of automatic layouts for metabolic pathway maps ([layout-benchmark](https://github.com/elixir2026-project22/layout-benchmark), report: <https://elixir2026-project22.github.io/layout-benchmark/>). It lays out 48 models from six open sources (the metabolismregulation gallery, BRENDA pathways, Reactome, inborn metabolic disorder maps, the Stress Knowledge Map and genome-scale models) with 39 layouts: general graph-drawing libraries (Graphviz, igraph, networkx, cytoscape.js, Sigma.js/graphology, Reagraph), the SBML-aware SBMLNetwork, and pathway-specific tools, including the project's own (sbml2map, ecmapper, small-pathway-layout and automatic_layout_following_our_rules). Every drawing is scored on the project's layout rules (as defined by the project's pathway layout scorer, whose combined score we report), on general graph-drawing metrics (gdMetriX), on its similarity to a hand-drawn reference where one exists, and on whether the same seed gives the same drawing (reproducibility). As expected, tools built around the project's rules scored highest (median combined scores of 88 and 83, against 44–72 for general graph layouts), and the reproducibility check led to fixes in several layouts.
+
+### Layout benchmark on big maps
 
 ## Rules in practice
 
