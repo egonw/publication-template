@@ -62,12 +62,10 @@ authors:
   - name: Axel von Kamp
     affiliation: '3'
     orcid: 0000-0002-2956-7815
-  - role: 'Conceptualization, Writing – review & editing'
-    name: Julia Koblitz
+  - name: Julia Koblitz
     affiliation: '4, 5'
     orcid: 0000-0002-7260-2129
-  - role: 'Conceptualization, Writing – review & editing'
-    name: Sébastien Moretti
+  - name: Sébastien Moretti
     affiliation: '6'
     orcid: 0000-0003-3947-488X
   - name: Jadzia Murphy
