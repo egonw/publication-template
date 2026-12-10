@@ -409,7 +409,7 @@ main line with branches and draws curated cycles as rings (Table
 \ref{tab:layouts}). The main line can be given by the user, a known pathway such
 as glycolysis, or otherwise the longest chain. Cofactors are drawn as small
 clones next to each reaction, and biomass reactions as short drains next to
-their precursors, which reduced the crossings in the E. coli core model from 73
+their precursors, which reduced the crossings in the *E. coli* core model from 73
 to 8. The layout follows readability rules: straight
 metabolite–reaction–metabolite lines, few crossings, aligned nodes, compact
 spacing and non-overlapping nodes. Maps can be drawn in a simple style or in
@@ -507,7 +507,7 @@ maps into a single integrated metabolic network map. It identifies shared
 metabolites and merges the corresponding nodes to connect reactions, then
 arranges the maps into a coherent network, prioritising the avoidance of
 overlapping edges. Reaction-line crossings are estimated with straight-line
-approximations. Otherwise disconnected pathways can be linked through an
+approximations. Otherwise, disconnected pathways can be linked through an
 underlying COBRA model, e.g. Recon3D, which is used to identify and bridge
 reaction gaps.
 
