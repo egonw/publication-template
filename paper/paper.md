@@ -330,7 +330,7 @@ Overview of the tools
 | [layout-benchmark](https://github.com/elixir2026-project22/layout-benchmark)                                         | Evaluation                                                           | SBML models, reference layouts                             | Side-by-side drawings and metric tables for 39 layouts on 48 models ([report](https://elixir2026-project22.github.io/layout-benchmark/)) |
 | [automatic_layout_following_our_rules](https://github.com/elixir2026-project22/automatic_layout_following_our_rules) | Layout generation (rule-checked) and evaluation                      | Any SBML model; or any SVG graph layout                    | Rule-compliant graph layout: SVG/PNG, reusable layout JSON, SBML Layout, Escher                                                          |
 | [layout-benchmark-big-maps](https://github.com/elixir2026-project22/layout-benchmark-big-maps)                       | Layout and evaluation (large maps)                                   | Large SBML models                                          | Grouped layouts (288 drawings); scores for eight grouping strategies                                                                     |
-| MergingEscher (not yet public)                                                                                       | Map integration                                                      | Escher JSON maps, optional COBRA JSON model (e.g. Recon3D) | One merged Escher map plus connectivity and layout reports                                                                               |
+| [MergingEscher](https://github.com/elixir2026-project22/MergingEscher)                                               | Map integration                                                      | Escher JSON maps, optional COBRA JSON model (e.g. Recon3D) | One merged Escher map plus connectivity and layout reports                                                                               |
 
 How the tools fit together
 --------------------------
@@ -499,6 +499,40 @@ Annotation and map integration
 ### ecmapper/draft_map
 
 ### Merging Escher
+
+MergingEscher is a Python tool that combines multiple Escher metabolic pathway
+maps into a single integrated metabolic network map. It identifies shared
+metabolites and merges the corresponding nodes to connect reactions, then
+arranges the maps into a coherent network, prioritising the avoidance of
+overlapping edges. Reaction-line crossings are estimated with straight-line
+approximations. Otherwise disconnected pathways can be linked through an
+underlying COBRA model, e.g. Recon3D, which is used to identify and bridge
+reaction gaps.
+
+The toolkit provides two merging modes. In manual merging, the user specifies
+the central map and the position of each additional map. In automatic merging,
+the toolkit analyses the maps, identifies shared metabolites, determines the
+merging order, searches for possible bridging reactions and optimises the
+resulting layout.
+
+The toolkit was tested on 44 inherited metabolic disease maps (IMD Maps)
+[@usesDataFrom:Murphy2026] drawn in Escher using the Recon3D COBRA model
+[@usesDataFrom:Brunk2018]. The output is a merged Escher JSON map that can be
+opened in any Escher-compatible tool. Over successive iterations, reports were
+added to the toolkit to guide the merging: shared metabolites, reaction
+duplication and stoichiometric differences, potential compartment issues,
+selected bridging reactions, map placement and shared-metabolite merging, and
+approximate reaction-line crossing counts.
+
+The toolkit has several limitations that could be addressed in future work.
+Metabolites in different cellular compartments are treated as distinct nodes,
+because their identifiers differ. The layout optimisation is purely geometric:
+although it prioritises avoiding line crossings, it does not guarantee an
+aesthetically pleasing, human-readable map. The crossing count should therefore
+be read as a layout-quality indicator rather than a complete assessment of
+visual readability. Progress across development can be seen in the three
+versions of the merged IMD Map stored in the `results/` folder of the
+repository, and further refinement could improve the layout further.
 
 Layout evaluation
 -----------------
