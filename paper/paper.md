@@ -402,7 +402,7 @@ Layout generators
 `small-pathway-layout` draws readable, textbook-style maps of single pathways,
 with up to 150 reactions. It is designed for pathway models from different
 sources but takes the specifics of the BRENDA pathway maps into account: it uses
-notes on main metabolites where the source provides them, draws reversible
+notes on main metabolites, where the source provides them, draws reversible
 reactions in pathway order even where the file lists them backwards, and
 completes reactions in which a named main metabolite is missing. It lays out a
 main line with branches and draws curated cycles as rings (Table
@@ -734,7 +734,7 @@ formats, such as GPML requested during the poster session, the format of the
 community-curated WikiPathways database [@citesForInformation:Agrawal2024], so
 that the scorer and the benchmark can be applied to its diagrams as well.
 The coverage of the benchmarked maps should be enlarged with more particular
-pathways and data sources e.g. maps from Metabolic Atlas or embeded cycles.
+pathways and data sources e.g. maps from Metabolic Atlas or embedded cycles.
 Display the stoichiometry in reactions and in enzymatic complexes was also a
 request during the poster session. 3D layout graphs were also not included in
 the project, mainly because not used a lot in the field.
