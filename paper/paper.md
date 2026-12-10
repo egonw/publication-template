@@ -222,14 +222,14 @@ Each rule that can be measured on a single map was translated into a metric
 (Table \ref{tab:rules}). A metric scores 100 at its pass threshold and 0 at its
 fail threshold, and hard rules count twice in the combined score. The thresholds
 are first proposals for the group to tune. Tool-level rules, such as
-reproducibility, cannot be measured on a single map; layout-benchmark checks
+reproducibility, cannot be measured on a single map; `layout-benchmark` checks
 reproducibility separately. The measurements are also implemented in the
-browser-based Pathway Layout Scorer.
+browser-based `Pathway Layout Scorer`.
 
 Layout Benchmarking
 -------------------
 
-To compare layouts systematically, we developed layout-benchmark (see
+To compare layouts systematically, we developed `layout-benchmark` (see
 [Results](#sec:results)). Every model is laid out by every algorithm, drawn in
 the same way and shown next to a hand-drawn reference layout where one exists;
 reference layouts are available for four of the six model sets (Table
@@ -241,7 +241,7 @@ The benchmark compares 39 layouts from twelve families (Table
 [Results](#sec:results)), existing pathway layout tools and general-purpose
 graph layouts.
 
-The layout algorithms are also used by layout-benchmark-big-maps, which draws
+The layout algorithms are also used by `layout-benchmark-big-maps`, which draws
 large maps by grouping species and reactions first (see
 [Results](#sec:results)).
 
@@ -263,11 +263,11 @@ large maps by grouping species and reactions first (see
 The project team also tested existing viewers that display and edit pathway
 maps. Cytoscape offers many layout options and publication-ready figures but
 needs plugins, and its web version cannot read SBML; CellDesigner is outdated
-and no longer maintained; SBMLNetwork reads SBML natively and renders maps in
-SBGN style. Of these, SBMLNetwork's automatic layout is included in the
-benchmark. Of the existing pathway layout tools, MetaCarto gave a fast first
+and no longer maintained; `SBMLNetwork` reads SBML natively and renders maps in
+SBGN style. Of these, `SBMLNetwork`'s automatic layout is included in the
+benchmark. Of the existing pathway layout tools, `MetaCarto` gave a fast first
 approximation but showed display bugs, drew no compartments or modifiers and was
-hard to install on macOS, and SBMLNetwork's automatic layout uses Bézier edges
+hard to install on macOS, and `SBMLNetwork`'s automatic layout uses Bézier edges
 that can over-curve. No existing tool met the hard rules on its own, especially
 cofactor clones, cycle shapes, reproducibility and reuse of earlier layouts,
 which motivated the new generators and the scoring tools.
@@ -287,12 +287,12 @@ The group agreed on eleven hard rules, four soft rules and four proposed
 conventions for arranging subsystems (Table \ref{tab:rules}). Hard rules are
 those the group considered essential for a readable map, such as drawing cycles
 as cycles or cofactors as clones; soft rules describe desirable properties, such
-as short and straight lines. In the combined score of the Pathway Layout Scorer,
+as short and straight lines. In the combined score of the `Pathway Layout Scorer`,
 hard rules count twice.
-Rules that can be measured on a single map are scored by the Pathway Layout
-Scorer. Tool-level rules, such as reproducibility, reuse of fixed positions,
+Rules that can be measured on a single map are scored by the `Pathway Layout
+Scorer`. Tool-level rules, such as reproducibility, reuse of fixed positions,
 versioning and interoperable output, are addressed by the layout generators;
-small-pathway-layout, for example, produces reproducible, incremental layouts.
+`small-pathway-layout`, for example, produces reproducible, incremental layouts.
 Maps should use the standard SBGN shapes for entity types
 [@citesAsAuthority:LeNovere2009]. Whether maps should also be interactive was
 left open, as were the conventions for arranging subsystems.
@@ -392,14 +392,14 @@ flowchart TB
     models --> largemaps
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-![**How the tools fit together.** The layout generators draw new maps from a model, MergingEscher joins existing hand-drawn maps, and ecmapper adds enzyme annotations and draft maps from the BRENDA pathway map. Because most tools write SBML Layout and Escher JSON, the scorer and the benchmark can compare their maps on equal terms. For large maps, layout-benchmark-big-maps first groups species and reactions and then lays out each group.](tools_overview.png)
+![**How the tools fit together.** The layout generators draw new maps from a model, `MergingEscher` joins existing hand-drawn maps, and `ecmapper` adds enzyme annotations and draft maps from the BRENDA pathway map. Because most tools write SBML Layout and Escher JSON, the scorer and the benchmark can compare their maps on equal terms. For large maps, `layout-benchmark-big-maps` first groups species and reactions and then lays out each group.](tools_overview.png)
 
 Layout generators
 -----------------
 
 ### small-pathway-layout
 
-small-pathway-layout draws readable, textbook-style maps of single pathways,
+`small-pathway-layout` draws readable, textbook-style maps of single pathways,
 with up to 150 reactions. It is designed for pathway models from different
 sources but takes the specifics of the BRENDA pathway maps into account: it uses
 notes on main metabolites where the source provides them, draws reversible
@@ -431,7 +431,7 @@ Important pathways, such as glycolysis and the TCA cycle, are shown in red. The
 TCA cycle can be drawn clockwise as either a circle or a rectangle. There is
 also an option to prioritize edges and display only a specified percentage of
 them. Each exchange reaction has an orange path connecting it to an important
-pathway shown in red. Currently, sbml2map minimizes the total length of these
+pathway shown in red. Currently, `sbml2map` minimizes the total length of these
 orange paths.
 
 The main challenge is that finding a layout that satisfies all constraints while
@@ -446,7 +446,7 @@ is an important direction for future work.
 
 ### Open Meta Maps
 
-Open Meta Maps is a Python tool that converts a genome-scale metabolic model
+`Open Meta Maps` is a Python tool that converts a genome-scale metabolic model
 into a complete, editable map. Rather than building the layout from scratch, it
 reuses hand-drawn geometry from an Atlas of 5,310 curated pathway structures
 extracted from 1,405 openly licensed community maps.
@@ -500,9 +500,9 @@ Annotation and map integration
 
 ### ecmapper/draft\_map
 
-### Merging Escher
+### MergingEscher
 
-MergingEscher is a Python tool that combines multiple Escher metabolic pathway
+`MergingEscher` is a Python tool that combines multiple Escher metabolic pathway
 maps into a single integrated metabolic network map. It identifies shared
 metabolites and merges the corresponding nodes to connect reactions, then
 arranges the maps into a coherent network, prioritising the avoidance of
@@ -549,10 +549,10 @@ report: <https://elixir2026-project22.github.io/layout-benchmark/>). It lays out
 pathways, Reactome, inborn metabolic disorder maps, the Stress Knowledge Map and
 genome-scale models) with 39 layouts: general graph-drawing libraries (Graphviz,
 igraph, networkx, cytoscape.js, Sigma.js/graphology, Reagraph), the SBML-aware
-SBMLNetwork, and pathway-specific tools, including the project's own
+`SBMLNetwork`, and pathway-specific tools, including the project's own
 (`sbml2map`, `ecmapper`, `small-pathway-layout` and
 `automatic_layout_following_our_rules`). Every drawing is scored on the
-project's layout rules (as defined by the project's pathway layout scorer, whose
+project's layout rules (as defined by the project's `Pathway Layout Scorer`, whose
 combined score we report), on general graph-drawing metrics (gdMetriX), on its
 similarity to a hand-drawn reference where one exists, and on whether the same
 seed gives the same drawing (reproducibility). As expected, tools built around
@@ -664,13 +664,13 @@ minutes on six models.
 Input and output formats
 ------------------------
 
-The layout generators read SBML models; Open Meta Maps also reads COBRA and BiGG
-JSON models, ecmapper works on COBRApy models, and MergingEscher combines Escher
+The layout generators read SBML models; `Open Meta Maps` also reads COBRA and BiGG
+JSON models, `ecmapper` works on COBRApy models, and `MergingEscher` combines Escher
 maps. Every generator writes SBML with the Layout package and Escher JSON,
-together with SVG images, and the Pathway Layout Scorer reads both of these
+together with SVG images, and the `Pathway Layout Scorer` reads both of these
 formats as well as SBGN-ML and CellDesigner SBML. Maps from all tools can
 therefore be scored and compared on equal terms, and tools that keep the
-original SBML identifiers, such as small-pathway-layout and Open Meta Maps, also
+original SBML identifiers, such as `small-pathway-layout` and `Open Meta Maps`, also
 allow the same map to be compared across tools.
 
 Discussion
@@ -736,7 +736,8 @@ that the scorer and the benchmark can be applied to its diagrams as well.
 The coverage of the benchmarked maps should be enlarged with more particular
 pathways and data sources e.g. maps from Metabolic Atlas or embeded cycles.
 Display the stoichiometry in reactions and in enzymatic complexes was also a
-request during the poster session.
+request during the poster session. 3D layout graphs were also not included in
+the project, mainly because not used a lot in the field.
 
 Code and data availability
 --------------------------
@@ -746,7 +747,7 @@ organization](https://github.com/elixir2026-project22) and linked in Table
 \ref{tab:tools}. The benchmark results, including every drawing and the summary
 of scores, are published in the [layout-benchmark
 report](https://elixir2026-project22.github.io/layout-benchmark/), and the
-groupings and layouts of layout-benchmark-big-maps in its own
+groupings and layouts of `layout-benchmark-big-maps` in its own
 [gallery](https://elixir2026-project22.github.io/layout-benchmark-big-maps/).
 The models and reference maps come from the public sources listed in Table
 \ref{tab:pathways}, their full list, with sources and licences, is given in the
