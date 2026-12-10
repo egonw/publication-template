@@ -201,7 +201,7 @@ starts from the same input. Layouts are written with the SBML Layout and Render
 packages, which keep positions and graphical styling in the same file as the
 model and link each visual element explicitly to its model component; among the
 available standards, this combination keeps layouts exchangeable between tools,
-reproducible and extensible [@citesAsAuthority:Gauges2006].
+reproducible and extensible [@citesAsAuthority:Gauges2006; @citesAsAuthority:Gauges2015; @citesAsAuthority:Bergmann2018].
 
 Rule development
 ----------------
@@ -496,7 +496,7 @@ option.
 Annotation and map integration
 ------------------------------
 
-### ecmapper/draft_map
+### ecmapper/draft\_map
 
 ### Merging Escher
 
