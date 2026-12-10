@@ -153,7 +153,7 @@ maps and models to enzyme resources such as BRENDA.
 Methods
 =======
 
-Pathway data [TODO Mihail: @Eduard, wouldn't Metabolic Atlas be able to provide maps for this benchmark?]
+Pathway data
 ---------------------------------------------------------------------------------------------------------
 
 The benchmark uses 48 models in six sets (Table \ref{tab:pathways}). The full
@@ -694,9 +694,11 @@ models but have not been validated beyond them.
 Next steps are to propose default thresholds and weights that keep scores
 comparable while remaining adjustable, and to write SBML Layout and Render
 output for every benchmarked layout. The tools should also support more pathway
-formats, such as GPML asked during the poster session, the format of the
+formats, such as GPML requested during the poster session, the format of the
 community-curated WikiPathways database [@citesForInformation:Agrawal2024], so
 that the scorer and the benchmark can be applied to its diagrams as well.
+The coverage of the benchmarked maps should be enlarged with more particular
+pathways and data sources e.g. maps from Metabolic Atlas or embeded cycles.
 Display the stoichiometry in reactions and in enzymatic complexes was also a
 request during the poster session.
 
