@@ -277,16 +277,18 @@ Results
 
 The project produced a catalogue of layout rules and eight open tools: four
 generate layouts, one adds enzyme annotations, two evaluate layouts and one and
-one both lays out and evaluates large maps. An additional tool, MergingEscher,
-integrates existing maps but is not yet publicly released.
+one both lays out and evaluates large maps. An additional tool, `MergingEscher`,
+integrates existing maps.
 
 Layout rules
 ------------
 
 The group agreed on eleven hard rules, four soft rules and four proposed
-conventions [TODO eleven hard rules, four soft rules and four proposed
-conventions: Mihail: It would be nice to expand on these. In what way to hard
-rules differ from soft rules?] for arranging subsystems (Table \ref{tab:rules}). Hard rules are those the group considered essential for a readable map, such as drawing cycles as cycles or cofactors as clones; soft rules describe desirable properties, such as short and straight lines. In the combined score of the Pathway Layout Scorer, hard rules count twice.
+conventions for arranging subsystems (Table \ref{tab:rules}). Hard rules are
+those the group considered essential for a readable map, such as drawing cycles
+as cycles or cofactors as clones; soft rules describe desirable properties, such
+as short and straight lines. In the combined score of the Pathway Layout Scorer,
+hard rules count twice.
 Rules that can be measured on a single map are scored by the Pathway Layout
 Scorer. Tool-level rules, such as reproducibility, reuse of fixed positions,
 versioning and interoperable output, are addressed by the layout generators;
