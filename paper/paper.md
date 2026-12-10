@@ -364,7 +364,7 @@ flowchart TB
     subgraph annotation["Annotation and integration"]
         direction TB
         ecm["<b>ecmapper</b><br/>EC numbers; draft maps<br/>from the BRENDA pathway map"]
-        merging["<b>MergingEscher</b><br/>merges shared metabolites<br/><i>not yet public</i>"]
+        merging["<b>MergingEscher</b><br/>merges shared metabolites"]
     end
 
     out["<b>Automatically&nbsp;generated pathway maps</b><br/>SBML Layout, Escher JSON, SVG"]
@@ -750,8 +750,7 @@ The models and reference maps come from the public sources listed in Table
 \ref{tab:pathways}, their full list, with sources and licences, is given in the
 benchmark's configuration file
 [benchmark.yaml](https://github.com/elixir2026-project22/layout-benchmark/blob/main/benchmark.yaml).
-MergingEscher and the shared pathway data repository are not yet publicly
-available.
+The shared pathway data repository is not yet publicly available.
 
 Acknowledgements
 ----------------
