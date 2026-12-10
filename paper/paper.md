@@ -503,6 +503,27 @@ Annotation and map integration
 Layout evaluation
 -----------------
 
+### layout-benchmark: comparing layout algorithms
+
+We built an open, reproducible benchmark of automatic layouts for metabolic
+pathway maps
+([layout-benchmark](https://github.com/elixir2026-project22/layout-benchmark),
+report: <https://elixir2026-project22.github.io/layout-benchmark/>). It lays out
+48 models from six open sources (the metabolismregulation gallery, BRENDA
+pathways, Reactome, inborn metabolic disorder maps, the Stress Knowledge Map and
+genome-scale models) with 39 layouts: general graph-drawing libraries (Graphviz,
+igraph, networkx, cytoscape.js, Sigma.js/graphology, Reagraph), the SBML-aware
+SBMLNetwork, and pathway-specific tools, including the project's own
+(`sbml2map`, `ecmapper`, `small-pathway-layout` and
+`automatic_layout_following_our_rules`). Every drawing is scored on the
+project's layout rules (as defined by the project's pathway layout scorer, whose
+combined score we report), on general graph-drawing metrics (gdMetriX), on its
+similarity to a hand-drawn reference where one exists, and on whether the same
+seed gives the same drawing (reproducibility). As expected, tools built around
+the project's rules scored highest (median combined scores of 88 and 83, against
+44–72 for general graph layouts), and the reproducibility check led to fixes in
+several layouts.
+
 ### Pathway Layout Scorer
 
 To allow users to evaluate their own pathway maps without installation or
@@ -530,27 +551,6 @@ having no drawing rather than being scored.
 
 Layout and evaluation of large maps
 -----------------------------------
-
-### layout-benchmark: comparing layout algorithms
-
-We built an open, reproducible benchmark of automatic layouts for metabolic
-pathway maps
-([layout-benchmark](https://github.com/elixir2026-project22/layout-benchmark),
-report: <https://elixir2026-project22.github.io/layout-benchmark/>). It lays out
-48 models from six open sources (the metabolismregulation gallery, BRENDA
-pathways, Reactome, inborn metabolic disorder maps, the Stress Knowledge Map and
-genome-scale models) with 39 layouts: general graph-drawing libraries (Graphviz,
-igraph, networkx, cytoscape.js, Sigma.js/graphology, Reagraph), the SBML-aware
-SBMLNetwork, and pathway-specific tools, including the project's own
-(`sbml2map`, `ecmapper`, `small-pathway-layout` and
-`automatic_layout_following_our_rules`). Every drawing is scored on the
-project's layout rules (as defined by the project's pathway layout scorer, whose
-combined score we report), on general graph-drawing metrics (gdMetriX), on its
-similarity to a hand-drawn reference where one exists, and on whether the same
-seed gives the same drawing (reproducibility). As expected, tools built around
-the project's rules scored highest (median combined scores of 88 and 83, against
-44–72 for general graph layouts), and the reproducibility check led to fixes in
-several layouts.
 
 ### Layout benchmark on big maps
 
