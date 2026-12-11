@@ -96,6 +96,44 @@ title: >-
   Networks
 ---
 
+```{=latex}
+% Full-width tables and figures: wrap a markdown table or figure in
+% \begin{fullwidth} ... \end{fullwidth} to let it also use the left margin.
+% Only defined here if the bhxiv-gen-pdf template does not provide it yet.
+\makeatletter
+\ifcsname fullwidth\endcsname\else
+\newdimen\fullwidth@extra
+\newbox\fullwidth@box
+\newenvironment{fullwidth}{%
+  \fullwidth@extra=\dimexpr\marginparwidth+\marginparsep\relax
+  \ifdefined\LTleft
+    \setlength{\LTleft}{-\fullwidth@extra}%
+    \setlength{\LTright}{0pt}%
+  \fi
+  \ifdefined\caption@LT@make
+    \def\caption@LT@make##1{%
+      \noalign{\caption@LT@config}%
+      \expandafter\LT@mcol\expandafter\LT@cols\expandafter{\caption@LTfmt}{%
+        \hb@xt@\z@{\parbox[t]\linewidth{##1}\hss}}}%
+  \fi
+  \let\fullwidth@figure\figure
+  \def\figure{\@ifnextchar[\fullwidth@xfigure{\fullwidth@xfigure[\fps@figure]}}%
+  \def\fullwidth@xfigure[##1]{%
+    \fullwidth@figure[##1]%
+    \let\fullwidth@endfigure\endfigure
+    \let\endfigure\fullwidth@wideendfigure
+    \setbox\fullwidth@box\vbox\bgroup
+      \hsize\columnwidth \linewidth\columnwidth}%
+  \def\fullwidth@wideendfigure{\par\egroup
+    \moveleft\fullwidth@extra\box\fullwidth@box
+    \fullwidth@endfigure}%
+  \setlength{\columnwidth}{\dimexpr\textwidth+\fullwidth@extra\relax}%
+  \setlength{\linewidth}{\columnwidth}%
+}{}
+\fi
+\makeatother
+```
+
 Abstract
 ========
 
@@ -174,6 +212,10 @@ the reference: the gallery's SBGN-ML map, the Escher map itself, the pathway as
 drawn in BRENDA's curated pathway maps, and Reactome's diagram, stored as the
 model's own SBML Layout.
 
+```{=latex}
+\begin{fullwidth}
+```
+
 Table: Pathways used to test layouts \label{tab:pathways}
 
 | Set | Pathways | Models | Size (species, reactions) | Source |
@@ -191,6 +233,10 @@ educational, research and non-profit use; iCH360 MIT; the licence of the
 Mycoplasma genitalium model (The SEED, 2013 version) is not stated. The IMD maps
 were drawn by Jadzia Murphy on Recon3D for the VMH and are shown with
 permission, not for reuse; the stated ones are published in the VMH.*
+
+```{=latex}
+\end{fullwidth}
+```
 
 Choice of exchange format
 -------------------------
