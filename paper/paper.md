@@ -346,58 +346,6 @@ How the tools fit together
 The tools form a pipeline from data to scored, comparable maps (Figure
 \ref{fig:tools}).
 
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ mermaid
-%%{init: {'theme': 'neutral'}}%%
-flowchart TB
-    %% Data inputs
-    models["<b>Pathway models and maps</b><br/>48 SBML models from six sources"]
-    refs["<b>Hand-drawn reference layouts</b>"]
-    models -. available for 4 of 6 sets .- refs
-
-    %% Layout generators
-    subgraph generators["Layout generators"]
-        direction TB
-        spl["<b>small-pathway-layout</b><br/>textbook style, cycles"]
-        s2m["<b>sbml2map</b><br/>grid, flux-aware routes"]
-        omm["<b>Open Meta Maps</b><br/>whole GEM via curated Atlas"]
-        alr["<b>automatic_layout_following_our_rules</b><br/>rings, straight backbones"]
-    end
-
-    %% Large maps: layout and evaluation in one tool
-    subgraph largemaps["Layout and evaluation of large maps"]
-        big["<b>layout-benchmark-big-maps</b><br/>grouping, then joining;<br/>scores groupings with 27 own rules"]
-    end
-
-    %% Annotation and integration
-    subgraph annotation["Annotation and integration"]
-        direction TB
-        ecm["<b>ecmapper</b><br/>EC numbers; draft maps<br/>from the BRENDA pathway map"]
-        merging["<b>MergingEscher</b><br/>merges shared metabolites"]
-    end
-
-    out["<b>Automatically&nbsp;generated pathway maps</b><br/>SBML Layout, Escher JSON, SVG"]
-
-    %% Rules and evaluation
-    rules["<b>Layout rules</b><br/>11 hard, 4 soft rules<br/>4 subsystem conventions"]
-    subgraph evaluation["Layout evaluation"]
-        direction LR
-        scorer["<b>Pathway Layout Scorer</b><br/>0 to 100 per rule, in the browser"]
-        bench["<b>layout-benchmark</b><br/>39 layouts on 48 models"]
-        scorer -- combined score --> bench
-    end
-
-    %% Connections
-    models --> generators
-    models --> annotation
-    generators --> out
-    annotation --> out
-    rules --> generators
-    rules --> evaluation
-    out --> evaluation
-    refs -- similarity --> evaluation
-    models --> largemaps
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
 ![**How the tools fit together.** The layout generators draw new maps from a model, `MergingEscher` joins existing hand-drawn maps, and `ecmapper` adds enzyme annotations and draft maps from the BRENDA pathway map. Because most tools write SBML Layout and Escher JSON, the scorer and the benchmark can compare their maps on equal terms. For large maps, `layout-benchmark-big-maps` first groups species and reactions and then lays out each group.](tools_overview.png){#fig:tools}
 
 Layout generators
