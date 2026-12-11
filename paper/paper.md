@@ -174,6 +174,8 @@ the reference: the gallery's SBGN-ML map, the Escher map itself, the pathway as
 drawn in BRENDA's curated pathway maps, and Reactome's diagram, stored as the
 model's own SBML Layout.
 
+Table: Pathways used to test layouts \label{tab:pathways}
+
 | Set                                   | Pathways                                                                                                                                                                                                                                                                                                                                         | Models | Size (species, reactions) | Source                                                                                                                       |
 |---------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------|---------------------------|------------------------------------------------------------------------------------------------------------------------------|
 | BRENDA pathways                       | Citric acid cycle, Urea cycle, Pentose phosphate pathway, Entner–Doudoroff pathway, Coenzyme A metabolism, Glutamate and glutamine metabolism, Purine metabolism                                                                                                                                                                                 | 8      | 13–102, 5–103             | [@usesDataFrom:BRENDA2026]                                                                                                   |
@@ -213,7 +215,7 @@ into metrics with pass and fail thresholds (see [From rules to
 metrics](#sec:from-rules-to-metrics)). The resulting rules are presented in
 [Results](#sec:results).
 
-From rules to metrics
+From rules to metrics {#sec:from-rules-to-metrics}
 ---------------------
 
 Each rule that can be measured on a single map was translated into a metric
@@ -243,6 +245,8 @@ The layout algorithms are also used by `layout-benchmark-big-maps`, which draws
 large maps by grouping species and reactions first (see
 [Results](#sec:results)).
 
+Table: Layout families and algorithms compared in the benchmark \label{tab:layouts}
+
 | Family                                                                                                                              | Origin                       | Algorithms                                                                                                                                                                                                                                                                          |
 |-------------------------------------------------------------------------------------------------------------------------------------|------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | [automatic_layout_following_our_rules](https://github.com/elixir2026-project22/automatic_layout_following_our_rules) (proj22-rules) | Project 22                   | The project's layout rules: cycles as rings, pathways as layered backbones, cofactors written inside the reaction box (whole model in one drawing); developed from the project's earlier script sbml_pathway_layout.py                                                              |
@@ -270,7 +274,7 @@ that can over-curve. No existing tool met the hard rules on its own, especially
 cofactor clones, cycle shapes, reproducibility and reuse of earlier layouts,
 which motivated the new generators and the scoring tools.
 
-Results
+Results {#sec:results}
 =======
 
 The project produced a catalogue of layout rules and eight open tools: four
@@ -294,6 +298,8 @@ versioning and interoperable output, are addressed by the layout generators;
 Maps should use the standard SBGN shapes for entity types
 [@citesAsAuthority:LeNovere2009]. Whether maps should also be interactive was
 left open, as were the conventions for arranging subsystems.
+
+Table: Layout rules and the criteria used to check them \label{tab:rules}
 
 | Rule                                          | Type                        | Description                                                                                                       | How it is checked                                                                                                   |
 |-----------------------------------------------|-----------------------------|-------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------|
@@ -319,6 +325,8 @@ left open, as were the conventions for arranging subsystems.
 
 Overview of the tools
 ---------------------
+
+Table: Developed tools \label{tab:tools}
 
 | Tool                                                                                                                 | Role                                                                 | Input                                                      | Main output                                                                                                                              |
 |----------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------|------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------|
@@ -390,7 +398,7 @@ flowchart TB
     models --> largemaps
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-![**How the tools fit together.** The layout generators draw new maps from a model, `MergingEscher` joins existing hand-drawn maps, and `ecmapper` adds enzyme annotations and draft maps from the BRENDA pathway map. Because most tools write SBML Layout and Escher JSON, the scorer and the benchmark can compare their maps on equal terms. For large maps, `layout-benchmark-big-maps` first groups species and reactions and then lays out each group.](tools_overview.png)
+![**How the tools fit together.** The layout generators draw new maps from a model, `MergingEscher` joins existing hand-drawn maps, and `ecmapper` adds enzyme annotations and draft maps from the BRENDA pathway map. Because most tools write SBML Layout and Escher JSON, the scorer and the benchmark can compare their maps on equal terms. For large maps, `layout-benchmark-big-maps` first groups species and reactions and then lays out each group.](tools_overview.png){#fig:tools}
 
 Layout generators
 -----------------
@@ -588,7 +596,7 @@ Layout and evaluation of large maps
 
 ### Layout benchmark on big maps
 
-Rules in practice
+Rules in practice {#sec:rules-in-practice}
 -----------------
 
 The following examples show how some of the rules were put into practice by the
@@ -711,7 +719,7 @@ than general graph layouts in the benchmark. It also shows that the readability
 of metabolic maps can be stated as measurable rules and checked automatically
 for any layout tool, which gives future tools a common, open target.
 
-Limitations and future work
+Limitations and future work 
 ---------------------------
 
 All eight open tools run and produce output, but they are early versions. The
@@ -737,7 +745,7 @@ Display the stoichiometry in reactions and in enzymatic complexes was also a
 request during the poster session. 3D layout graphs were also not included in
 the project, mainly because not used a lot in the field.
 
-Code and data availability
+Code and data availability {#sec:code-and-data-availability}
 --------------------------
 
 All public tools are available in the [Project 22 GitHub
