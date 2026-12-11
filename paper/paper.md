@@ -274,6 +274,24 @@ that can over-curve. No existing tool met the hard rules on its own, especially
 cofactor clones, cycle shapes, reproducibility and reuse of earlier layouts,
 which motivated the new generators and the scoring tools.
 
+Layout benchmark on big maps {#sec:big-maps-methods}
+----------------------------
+
+The project also tested automatic visualisation of big maps.
+`layout-benchmark-big-maps` draws a large map in two stages: grouping merges
+nodes together, and layout distributes nodes within a group and groups in
+general. The grouping is done in multiple ways: by reaction type and compartment
+(in either order), by annotation (MapMan, EC, GO and pathway cross-references),
+by network communities found with Leiden [@usesMethodIn:Traag2019], Infomap
+[@usesMethodIn:Rosvall2008] or Walktrap [@usesMethodIn:Pons2006], by signalling
+cascades and metabolic routes, or by a size-bounded hybrid of function
+annotation and connectivity; the project's existing grouping served as a
+baseline. The layout of nodes and groups was tested using Graphviz `dot`,
+`neato`, `sfdp`, `twopi` and `circo`; igraph `Sugiyama`, `DrL` and `MDS`. The
+methods were run on the merged BRENDA pathways, *E. coli* core, R-HSA-77289, and
+the Plant Stress Signalling model [@usesDataFrom:BRENDA2026; @usesDataFrom:Orth2010; @usesDataFrom:Milacic2024; @usesDataFrom:Bleker2024]. The grouping was also run on Human-GEM
+[@usesDataFrom:Robinson2020], held out as a scale test.
+
 Results {#sec:results}
 =======
 
@@ -543,6 +561,20 @@ Layout and evaluation of large maps
 -----------------------------------
 
 ### Layout benchmark on big maps
+
+`layout-benchmark-big-maps` produces three kinds of output, all in open formats.
+Groupings: each grouping is written as two tables, checked by a validator and
+exportable as nested SBML Level 3 groups. Scores: a rulebook of 27 rules, merged
+from three independent proposals, scores every grouping per model and per rule.
+Drawings: two galleries hold drawings of the groupings and of the grouped
+layouts, each with a table of per-drawing statistics, and both are built as a
+static website. A report presents the comparison: the ranking, how it depends on
+the weights, where each strategy fails, and a recommendation; for the Stress
+Knowledge Map, it recommends function first, localisation inside and bounded
+group sizes. In general, the best two strategies were found to be `hybrid` and
+`location_type`. Every output can be regenerated with the documented commands;
+for two models, groupings and igraph drawings re-ran byte-identically on a
+second computer.
 
 Rules in practice {#sec:rules-in-practice}
 -----------------
